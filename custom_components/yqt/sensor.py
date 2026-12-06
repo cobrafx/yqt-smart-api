@@ -4,7 +4,7 @@ from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import PERCENTAGE, UnitOfSpeed
+from homeassistant.const import PERCENTAGE, UnitOfSpeed, UnitOfLength
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -29,6 +29,10 @@ async def async_setup_entry(
         entities.append(YQTBatterySensor(coordinator, did))
         entities.append(YQTLastFixSensor(coordinator, did))
         entities.append(YQTSpeedSensor(coordinator, did))
+        entities.append(YQTAccuracySensor(coordinator, did))
+        entities.append(YQTDirectionSensor(coordinator, did))
+        entities.append(YQTPositionSourceSensor(coordinator, did))
+        entities.append(YQTApiStatusSensor(coordinator, did))
         entities.append(YQTWifiAccessPointsSensor(coordinator, did))
         entities.append(YQTCellTowersSensor(coordinator, did))
         if supports_dnd_schedule(coordinator.data[did].watch.config):
@@ -149,3 +153,81 @@ class YQTDndSensor(CoordinatorEntity[YQTDndSettingsCoordinator], SensorEntity):
                 for period in periods
             ]
         return attributes
+
+
+class YQTAccuracySensor(YQTEntity, SensorEntity):
+    """Reported positioning accuracy."""
+
+    _attr_translation_key = "position_accuracy"
+    _attr_device_class = SensorDeviceClass.DISTANCE
+    _attr_native_unit_of_measurement = UnitOfLength.METERS
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator, did: str) -> None:
+        super().__init__(coordinator, did)
+        self._attr_unique_id = f"{did}_position_accuracy"
+
+    @property
+    def native_value(self) -> int | None:
+        accuracy = self.snapshot.accuracy
+        if accuracy is not None and accuracy > 0:
+            return accuracy
+        return None
+
+
+class YQTDirectionSensor(YQTEntity, SensorEntity):
+    """Reported movement direction."""
+
+    _attr_translation_key = "direction"
+    _attr_native_unit_of_measurement = "°"
+    _attr_icon = "mdi:compass-outline"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_entity_registry_enabled_default = False
+
+    def __init__(self, coordinator, did: str) -> None:
+        super().__init__(coordinator, did)
+        self._attr_unique_id = f"{did}_direction"
+
+    @property
+    def native_value(self) -> float | None:
+        return self.snapshot.direction
+
+
+class YQTPositionSourceSensor(YQTEntity, SensorEntity):
+    """Raw positioning source code."""
+
+    _attr_translation_key = "position_source"
+    _attr_icon = "mdi:satellite-variant"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(self, coordinator, did: str) -> None:
+        super().__init__(coordinator, did)
+        self._attr_unique_id = f"{did}_position_source"
+
+    @property
+    def native_value(self) -> str | None:
+        value = self.snapshot.raw_position.get("datatype")
+        return str(value) if value is not None else None
+
+
+class YQTApiStatusSensor(YQTEntity, SensorEntity):
+    """Status of the last position API request."""
+
+    _attr_translation_key = "api_status"
+    _attr_icon = "mdi:server-network"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_entity_registry_enabled_default = False
+
+    def __init__(self, coordinator, did: str) -> None:
+        super().__init__(coordinator, did)
+        self._attr_unique_id = f"{did}_api_status"
+
+    @property
+    def native_value(self) -> int | None:
+        return self.snapshot.last_poll_status
+
+    @property
+    def extra_state_attributes(self) -> dict[str, object]:
+        return {
+            "message": self.snapshot.last_poll_message,
+        }

@@ -54,6 +54,18 @@
       },
       "dnd_schedule": {
         "name": "Do Not Disturb schedule"
+      },
+      "position_accuracy": {
+        "name": "Position accuracy"
+      },
+      "direction": {
+        "name": "Direction"
+      },
+      "position_source": {
+        "name": "Position source code"
+      },
+      "api_status": {
+        "name": "API status"
       }
     },
     "binary_sensor": {

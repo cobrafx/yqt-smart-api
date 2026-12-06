@@ -1,0 +1,94 @@
+{
+  "title": "YQT Smart",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Підключення YQT Smart",
+        "description": "Введіть дані облікового запису, до якого прив'язані ваші годинники.",
+        "data": {
+          "region": "Регіон",
+          "loginname": "Обліковий запис",
+          "password": "Пароль",
+          "protocol": "Протокол API"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Повторне підключення YQT Smart",
+        "description": "Оновіть пароль облікового запису YQT Smart.",
+        "data": {
+          "password": "Пароль"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Помилка авторизації",
+      "cannot_connect": "Не вдалося підключитися"
+    },
+    "abort": {
+      "already_configured": "Цей обліковий запис уже налаштовано.",
+      "reauth_successful": "Повторна авторизація успішна",
+      "reauth_unsuccessful": "Не вдалося розпочати повторну авторизацію"
+    }
+  },
+  "entity": {
+    "device_tracker": {
+      "location": {
+        "name": "Місцеперебування"
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Заряд акумулятора"
+      },
+      "last_fix": {
+        "name": "Останнє визначення координат"
+      },
+      "speed": {
+        "name": "Швидкість"
+      },
+      "wifi_access_points": {
+        "name": "Точки доступу Wi-Fi"
+      },
+      "cell_towers": {
+        "name": "Вишки мобільного зв'язку"
+      },
+      "dnd_schedule": {
+        "name": "Розклад «Не турбувати»"
+      },
+      "position_accuracy": {
+        "name": "Точність позиціонування"
+      },
+      "direction": {
+        "name": "Напрямок руху"
+      },
+      "position_source": {
+        "name": "Код джерела координат"
+      },
+      "api_status": {
+        "name": "Статус API"
+      }
+    },
+    "binary_sensor": {
+      "location_stale": {
+        "name": "Застарілі координати"
+      }
+    },
+    "button": {
+      "request_location": {
+        "name": "Оновити координати"
+      }
+    }
+  },
+  "services": {
+    "set_dnd_schedule": {
+      "name": "Встановити розклад «Не турбувати»",
+      "description": "Замінює всі періоди режиму «Не турбувати». Невказані періоди видаляються. Передайте порожній список, щоб очистити розклад.",
+      "fields": {
+        "periods": {
+          "name": "Періоди",
+          "description": "До 4 періодів у форматі START-END:DAYS, наприклад 08:00-15:00:mon,tue,wed,thu,fri. Використовується місцевий час годинника. Передайте [], щоб очистити розклад."
+        }
+      }
+    }
+  }
+}
