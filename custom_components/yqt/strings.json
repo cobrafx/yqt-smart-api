@@ -66,6 +66,21 @@
       },
       "api_status": {
         "name": "API status"
+      },
+      "last_alarm": {
+        "name": "Last alarm"
+      },
+      "last_alarm_type": {
+        "name": "Last alarm type"
+      },
+      "last_alarm_time": {
+        "name": "Last alarm time"
+      },
+      "last_alarm_id": {
+        "name": "Last alarm ID"
+      },
+      "alarm_count": {
+        "name": "Alarm history count"
       }
     },
     "binary_sensor": {

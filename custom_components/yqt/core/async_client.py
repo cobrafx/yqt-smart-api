@@ -215,6 +215,37 @@ class YQTApiClient:
         response.setdefault("data", [])
         return response
 
+    async def async_find_alarm_info(
+        self,
+        did: str,
+        *,
+        flag: int = 0,
+        count: int = 20,
+        createtime: str = "",
+    ) -> dict[str, Any]:
+        """Fetch alarm history for a watch."""
+
+        async def send(watch: YQTWatch) -> dict[str, Any]:
+            return await self._request_json(
+                "GET",
+                self._session_path("/S10APP/v2_findAlarmInfo"),
+                params=self._signed_params(
+                    {
+                        "language": self.language,
+                        "did": watch.did,
+                        "did_id": watch.did_id,
+                        "flag": flag,
+                        "count": count,
+                        "createtime": createtime,
+                    }
+                ),
+            )
+
+        response = await self._async_watch_request(did, send)
+        self._ensure_status(response, SUCCESS_STATUSES)
+        response.setdefault("data", [])
+        return response
+
     async def async_find_set_info(self, did: str) -> dict[str, Any]:
         """Fetch shared settings, including DND, SOS numbers and SMS alerts."""
 

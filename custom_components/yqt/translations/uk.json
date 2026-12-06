@@ -66,6 +66,21 @@
       },
       "api_status": {
         "name": "Статус API"
+      },
+      "last_alarm": {
+        "name": "Остання тривога"
+      },
+      "last_alarm_type": {
+        "name": "Тип останньої тривоги"
+      },
+      "last_alarm_time": {
+        "name": "Час останньої тривоги"
+      },
+      "last_alarm_id": {
+        "name": "Ідентифікатор останньої тривоги"
+      },
+      "alarm_count": {
+        "name": "Кількість тривог в історії"
       }
     },
     "binary_sensor": {

@@ -45,6 +45,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
+    from .alarm_coordinator import YQTAlarmCoordinator
     from .core.async_client import YQTApiClient
     from .coordinator import YQTDataUpdateCoordinator, YQTDndSettingsCoordinator
 
@@ -66,11 +67,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     dnd_coordinator = YQTDndSettingsCoordinator(hass, client, coordinator)
     await dnd_coordinator.async_refresh()
 
+    # Alarm failures must not block location setup.
+    alarm_coordinator = YQTAlarmCoordinator(
+        hass,
+        client,
+        coordinator,
+        entry.entry_id,
+    )
+    await alarm_coordinator.async_refresh()
+
+
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][entry.entry_id] = {
         "client": client,
         "coordinator": coordinator,
         "dnd_coordinator": dnd_coordinator,
+        "alarm_coordinator": alarm_coordinator,
     }
 
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))

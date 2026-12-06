@@ -25,3 +25,8 @@ REQUEST_LOCATION_REFRESH_DELAY = 20
 
 # Settings change less often than location and are polled independently.
 DND_POLL_INTERVAL = timedelta(minutes=30)
+
+# Alarm history is polled independently of location updates.
+ALARM_POLL_INTERVAL = timedelta(seconds=60)
+ALARM_HISTORY_LIMIT = 100
+EVENT_WATCH_ALARM = f"{DOMAIN}_watch_alarm"
